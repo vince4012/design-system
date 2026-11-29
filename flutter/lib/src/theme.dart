@@ -15,8 +15,10 @@ ThemeData vbTheme(Brightness brightness, {DesignFamily family = DesignFamily.des
   final m = DesignMetrics.forFamily(family);
   final mobile = m.isMobile;
   final accent = dark ? Tokens.colorAccentDark : m.accentLight;
+  // Aplats (bouton plein, segment choisi, interrupteur, curseur) : plus lumineux que l'accent de texte en clair mobile.
+  final fill = m.accentFill(brightness);
   final surface = dark ? Tokens.colorSurfaceDark : m.surfaceLight;
-  // Clair mobile : filets et contours bleu marine translucides (ombres bleutées), au lieu du noir.
+  // Clair mobile : filets et contours dans la teinte d'ombre de la famille (gris neutre des séparateurs d'iOS), translucide.
   final shade = m.glassShadowLight;
   final scheme =
       ColorScheme.fromSeed(
@@ -100,6 +102,8 @@ ThemeData vbTheme(Brightness brightness, {DesignFamily family = DesignFamily.des
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
+        backgroundColor: fill,
+        foregroundColor: scheme.onPrimary,
         enabledMouseCursor: SystemMouseCursors.click,
         disabledMouseCursor: SystemMouseCursors.basic,
         shape: stadium,
@@ -166,7 +170,7 @@ ThemeData vbTheme(Brightness brightness, {DesignFamily family = DesignFamily.des
         backgroundColor: dark ? tint.withValues(alpha: 0.06) : Colors.white.withValues(alpha: 0.5),
         // Segment choisi bien visible ; sans foregroundColor, tout passerait en bleu.
         // Mobile : segment choisi plein accent (plus lisible d'un coup d'œil) ; desktop : teinté.
-        selectedBackgroundColor: mobile ? scheme.primary : scheme.primary.withValues(alpha: dark ? 0.28 : 0.14),
+        selectedBackgroundColor: mobile ? fill : scheme.primary.withValues(alpha: dark ? 0.28 : 0.14),
         selectedForegroundColor: mobile ? scheme.onPrimary : (dark ? Colors.white : scheme.primary),
         foregroundColor: scheme.onSurface,
       ),
@@ -181,6 +185,9 @@ ThemeData vbTheme(Brightness brightness, {DesignFamily family = DesignFamily.des
             states.contains(WidgetState.selected) && !states.contains(WidgetState.disabled) ? scheme.onPrimary : null,
       ),
       // Mobile : pouce blanc et contour fin, sinon l'interrupteur éteint se fond dans une carte claire.
+      trackColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected) && !states.contains(WidgetState.disabled) ? fill : null,
+      ),
       trackOutlineColor: mobile ? WidgetStatePropertyAll(scheme.onSurface.withValues(alpha: 0.18)) : null,
       trackOutlineWidth: mobile ? const WidgetStatePropertyAll(1) : null,
     ),
@@ -204,10 +211,10 @@ ThemeData vbTheme(Brightness brightness, {DesignFamily family = DesignFamily.des
     // Curseur (lecture, réglage continu) : piste fine, tout en accent.
     sliderTheme: SliderThemeData(
       trackHeight: 4,
-      activeTrackColor: scheme.primary,
+      activeTrackColor: fill,
       inactiveTrackColor: (dark || !mobile ? scheme.onSurface : shade).withValues(alpha: dark ? 0.2 : 0.14),
-      thumbColor: scheme.primary,
-      overlayColor: scheme.primary.withValues(alpha: 0.14),
+      thumbColor: fill,
+      overlayColor: fill.withValues(alpha: 0.14),
       thumbShape: RoundSliderThumbShape(enabledThumbRadius: mobile ? 8 : 6),
       overlayShape: RoundSliderOverlayShape(overlayRadius: mobile ? 20 : 14),
       trackShape: const RoundedRectSliderTrackShape(),

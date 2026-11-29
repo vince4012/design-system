@@ -155,33 +155,43 @@
   "color": {
     "accent": {
       "light": {
-        "$value": "#0064DC",
-        "$description": "Bleu vif, thème clair mobile (boutons, liens, sélection) : plus vif que le socle (#006AC7). 4,6:1 sur le haut du fond, 5,5:1 sur blanc, texte blanc dessus 5,5:1."
+        "$value": "#0088FF",
+        "$description": "Bleu d'accent, thème clair mobile : le même bleu vif pour les icônes, les liens, les boutons texte et les aplats (homogène, demande du propriétaire, comme iOS). 3,5:1 sur blanc et 3,2:1 sur le fond : assez pour une icône ou un contrôle (3:1), sous les 4,5:1 du petit texte, compromis accepté par le propriétaire. DiRecLy #52, reprise du 28/11/2026 (2), inspiration Réglages d'iOS, maquette I2 ; avant #0064DC (0.11.0), #0070E0 (essai 0.12.0)."
+      }
+    },
+    "accentFill": {
+      "light": {
+        "$value": "#0088FF",
+        "$description": "Bleu des aplats, thème clair mobile (bouton plein, bouton rond d'accent, segment et choix sélectionnés, coche, interrupteur, curseur) : le même que l'accent (#0088FF) ; jeton gardé à part pour pouvoir les distinguer. Texte blanc dessus 3,5:1. DiRecLy #52, reprise du 28/11/2026 (2), inspiration Réglages d'iOS, maquette I2."
+      },
+      "dark": {
+        "$value": "#0091FF",
+        "$description": "Bleu des aplats, sombre : l'accent du sombre (#0091FF), inchangé."
       }
     },
     "ink": {
       "light": {
-        "$value": "#18202C",
-        "$description": "Texte courant et titres, clair mobile : bleu-nuit, le pendant du fond ardoise du sombre (13,9:1 sur le fond)."
+        "$value": "#000000",
+        "$description": "Texte courant et titres, clair mobile : noir (21,0:1 sur blanc), comme iOS. DiRecLy #52, reprise du 28/11/2026 (2), inspiration Réglages d'iOS, maquette I2 ; avant #18202C."
       }
     },
     "inkMuted": {
       "light": {
-        "$value": "#525D6E",
-        "$description": "Texte secondaire, clair mobile : gris-bleu (5,7:1 sur le fond, 6,4:1 sur une carte)."
+        "$value": "#6C6C70",
+        "$description": "Texte secondaire, clair mobile : gris neutre (5,2:1 sur blanc, 4,7:1 sur le fond). Avant #525D6E."
       }
     },
     "surface": {
       "light": {
-        "$value": "#F8FAFC",
-        "$description": "Surfaces opaques (menus, sélecteurs), clair mobile : blanc bleuté."
+        "$value": "#FFFFFF",
+        "$description": "Surfaces opaques (menus, sélecteurs), clair mobile : blanc pur, comme les cartes. Avant #F8FAFC."
       }
     },
     "glass": {
       "shadow": {
         "light": {
-          "$value": "#1C3A6E",
-          "$description": "Ombre et filets du verre, clair mobile : bleu marine, employé translucide (bord des cartes 16 %, ombre du panneau du bas de l'appli, séparateurs 10 %, pistes 14 % ; plus d'ombre portée sous les cartes). Donne des ombres bleutées plutôt que grises."
+          "$value": "#3C3C43",
+          "$description": "Ombre et filets, clair mobile : gris neutre (l'encre des séparateurs d'iOS), employé translucide : séparateurs 10 %, contours des champs 14 %, ombre du panneau du bas, bord des panneaux de premier plan 8 %. Les cartes n'ont plus de bord. Reprise du 28/11 (2) ; avant bleu marine #1C3A6E (0.11.0), bleu #005AC8 (essai 0.12.0)."
         },
         "dark": {
           "$value": "#000000",
@@ -192,12 +202,12 @@
     "background": {
       "light": {
         "top": {
-          "$value": "#F9FAFB",
-          "$description": "Fond d'appli mobile, haut du dégradé (clair) : presque blanc, à peine bleuté (27/11 : éclairci depuis #F5F6F8) ; en clair le dégradé est plus clair en haut (titre mieux détaché, bas plus soutenu sous le panneau), demande du propriétaire 27/11/2026 (thème « Glacier sur fond net », DiRecLy #52 ; avant : sable #EAE6DF). En sombre, le dégradé mobile reste plus foncé en haut."
+          "$value": "#F2F2F7",
+          "$description": "Fond d'appli mobile, haut (clair) : gris très clair neutre, celui des Réglages d'iOS ; les cartes blanc pur s'en détachent par leur seul remplissage. DiRecLy #52, reprise du 28/11/2026 (2), inspiration Réglages d'iOS, maquette I2 ; avant #F9FAFB (0.11.0), blanc pur (essai 0.12.0, cartes et fond se confondaient)."
         },
         "bottom": {
-          "$value": "#EAECEF",
-          "$description": "Fond d'appli mobile, bas du dégradé (clair) : gris à peine bleuté (27/11 : moins froid que #E9EDF3 / #F4F6F9, à la demande du propriétaire) (avant : sable #FAF8F4)."
+          "$value": "#F2F2F7",
+          "$description": "Fond d'appli mobile, bas (clair) : le même gris que le haut, sans dégradé."
         }
       },
       "dark": {
@@ -234,12 +244,12 @@
     "pageTitle": {
       "light": {
         "from": {
-          "$value": "#00479E",
-          "$description": "Titre de page, début du dégradé (clair) : bleu profond, à gauche."
+          "$value": "#0088FF",
+          "$description": "Titre de page, début du dégradé (clair) : le bleu d'accent (uni en clair : début et fin identiques). Avant #00479E."
         },
         "to": {
-          "$value": "#0F7FE6",
-          "$description": "Titre de page, fin du dégradé (clair) : bleu vif, à droite (3,2:1 sur le haut du fond sable, assez pour un grand titre)."
+          "$value": "#0088FF",
+          "$description": "Titre de page, fin du dégradé (clair) : le bleu d'accent. Avant #0F7FE6."
         }
       },
       "dark": {
@@ -289,8 +299,8 @@
     },
     "heroBadge": {
       "light": {
-        "$value": "#007AFF",
-        "$description": "Pastille d'icône de la carte d'accueil (HeroCard), clair : bleu vif, plus lumineux que l'accent de texte (#0064DC, choisi pour le contraste) ; décoratif, l'icône blanche reste lisible."
+        "$value": "#0088FF",
+        "$description": "Pastille d'icône de la carte d'accueil (HeroCard), clair : le bleu des aplats (accentFill) ; décoratif, l'icône blanche reste lisible. Avant #007AFF."
       },
       "dark": {
         "$value": "#0091FF",
@@ -299,8 +309,8 @@
     },
     "banner": {
       "light": {
-        "$value": "#F00064DC",
-        "$description": "Bandeau d'instruction sur une carte (direction de navigation), clair : accent à ~94 %, texte onAccent."
+        "$value": "#F00088FF",
+        "$description": "Bandeau d'instruction sur une carte (direction de navigation), clair : l'accent à ~94 %, texte onAccent."
       },
       "dark": {
         "$value": "#E60091FF",

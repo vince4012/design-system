@@ -168,32 +168,32 @@ abstract final class Tokens {
 /// Valeurs de la famille mobile : socle + surcharges de tokens/tokens.mobile.json
 /// (voir docs/regles-ux-ui-mobile.md).
 abstract final class TokensMobile {
-  /// Bleu vif, thème clair mobile (boutons, liens, sélection) : plus vif que le socle (#006AC7). 4,6:1 sur le haut du fond, 5,5:1 sur blanc, texte blanc dessus 5,5:1.
-  static const colorAccentLight = Color(0xFF0064DC);
+  /// Bleu d'accent, thème clair mobile : le même bleu vif pour les icônes, les liens, les boutons texte et les aplats (homogène, demande du propriétaire, comme iOS). 3,5:1 sur blanc et 3,2:1 sur le fond : assez pour une icône ou un contrôle (3:1), sous les 4,5:1 du petit texte, compromis accepté par le propriétaire. DiRecLy #52, reprise du 28/11/2026 (2), inspiration Réglages d'iOS, maquette I2 ; avant #0064DC (0.11.0), #0070E0 (essai 0.12.0).
+  static const colorAccentLight = Color(0xFF0088FF);
   /// Bleu électrique, thème sombre (bleu vif de Saracroche). 5,2:1 sur le fond ardoise.
   static const colorAccentDark = Color(0xFF0091FF);
   /// Texte et icônes sur l'accent, thème clair (5,5:1).
   static const colorOnAccentLight = Color(0xFFFFFFFF);
   /// Texte et icônes sur l'accent, thème sombre (5,5:1).
   static const colorOnAccentDark = Color(0xFF08162E);
-  /// Fond d'appli mobile, haut du dégradé (clair) : presque blanc, à peine bleuté (27/11 : éclairci depuis #F5F6F8) ; en clair le dégradé est plus clair en haut (titre mieux détaché, bas plus soutenu sous le panneau), demande du propriétaire 27/11/2026 (thème « Glacier sur fond net », DiRecLy #52 ; avant : sable #EAE6DF). En sombre, le dégradé mobile reste plus foncé en haut.
-  static const colorBackgroundLightTop = Color(0xFFF9FAFB);
-  /// Fond d'appli mobile, bas du dégradé (clair) : gris à peine bleuté (27/11 : moins froid que #E9EDF3 / #F4F6F9, à la demande du propriétaire) (avant : sable #FAF8F4).
-  static const colorBackgroundLightBottom = Color(0xFFEAECEF);
+  /// Fond d'appli mobile, haut (clair) : gris très clair neutre, celui des Réglages d'iOS ; les cartes blanc pur s'en détachent par leur seul remplissage. DiRecLy #52, reprise du 28/11/2026 (2), inspiration Réglages d'iOS, maquette I2 ; avant #F9FAFB (0.11.0), blanc pur (essai 0.12.0, cartes et fond se confondaient).
+  static const colorBackgroundLightTop = Color(0xFFF2F2F7);
+  /// Fond d'appli mobile, bas (clair) : le même gris que le haut, sans dégradé.
+  static const colorBackgroundLightBottom = Color(0xFFF2F2F7);
   /// Fond d'appli mobile, haut du dégradé (sombre) : ardoise très foncée.
   static const colorBackgroundDarkTop = Color(0xFF090B0E);
   /// Fond d'appli mobile, bas du dégradé (sombre) : ardoise bleutée (0.7.0 : #1D232D assombri, la partie claire du dégradé était trop présente).
   static const colorBackgroundDarkBottom = Color(0xFF171C24);
-  /// Surfaces opaques (menus, sélecteurs), clair mobile : blanc bleuté.
-  static const colorSurfaceLight = Color(0xFFF8FAFC);
+  /// Surfaces opaques (menus, sélecteurs), clair mobile : blanc pur, comme les cartes. Avant #F8FAFC.
+  static const colorSurfaceLight = Color(0xFFFFFFFF);
   /// Surfaces opaques (menus, sélecteurs), sombre.
   static const colorSurfaceDark = Color(0xFF262B35);
-  /// Texte courant et titres, clair mobile : bleu-nuit, le pendant du fond ardoise du sombre (13,9:1 sur le fond).
-  static const colorInkLight = Color(0xFF18202C);
+  /// Texte courant et titres, clair mobile : noir (21,0:1 sur blanc), comme iOS. DiRecLy #52, reprise du 28/11/2026 (2), inspiration Réglages d'iOS, maquette I2 ; avant #18202C.
+  static const colorInkLight = Color(0xFF000000);
   /// Texte courant et titres, sombre : sable clair.
   static const colorInkDark = Color(0xFFE8E6E1);
-  /// Texte secondaire, clair mobile : gris-bleu (5,7:1 sur le fond, 6,4:1 sur une carte).
-  static const colorInkMutedLight = Color(0xFF525D6E);
+  /// Texte secondaire, clair mobile : gris neutre (5,2:1 sur blanc, 4,7:1 sur le fond). Avant #525D6E.
+  static const colorInkMutedLight = Color(0xFF6C6C70);
   /// Texte secondaire, sombre (7,1:1 sur le fond).
   static const colorInkMutedDark = Color(0xFFA9ABB0);
   /// Succès, teinte vive (pastilles, icônes, fonds teintés), clair : vert franc de Saracroche.
@@ -248,8 +248,8 @@ abstract final class TokensMobile {
   static const colorGlassHighlightLight = Color(0xFFFFFFFF);
   /// Bordure, reflet, filets et contours, sombre : bleu pâle.
   static const colorGlassHighlightDark = Color(0xFFAAC3F0);
-  /// Ombre et filets du verre, clair mobile : bleu marine, employé translucide (bord des cartes 16 %, ombre du panneau du bas de l'appli, séparateurs 10 %, pistes 14 % ; plus d'ombre portée sous les cartes). Donne des ombres bleutées plutôt que grises.
-  static const colorGlassShadowLight = Color(0xFF1C3A6E);
+  /// Ombre et filets, clair mobile : gris neutre (l'encre des séparateurs d'iOS), employé translucide : séparateurs 10 %, contours des champs 14 %, ombre du panneau du bas, bord des panneaux de premier plan 8 %. Les cartes n'ont plus de bord. Reprise du 28/11 (2) ; avant bleu marine #1C3A6E (0.11.0), bleu #005AC8 (essai 0.12.0).
+  static const colorGlassShadowLight = Color(0xFF3C3C43);
   /// Ombre du verre, sombre : noir (inchangé).
   static const colorGlassShadowDark = Color(0xFF000000);
   /// Or de signature, clair : jaune vif. Filet de la rubrique active, compteurs, étoile des favoris.
@@ -264,6 +264,10 @@ abstract final class TokensMobile {
   static const colorTooltipLight = Color(0xEE23262B);
   /// Fond des bulles d'aide (sombre), texte blanc.
   static const colorTooltipDark = Color(0xF22B2E33);
+  /// Bleu des aplats, thème clair mobile (bouton plein, bouton rond d'accent, segment et choix sélectionnés, coche, interrupteur, curseur) : le même que l'accent (#0088FF) ; jeton gardé à part pour pouvoir les distinguer. Texte blanc dessus 3,5:1. DiRecLy #52, reprise du 28/11/2026 (2), inspiration Réglages d'iOS, maquette I2.
+  static const colorAccentFillLight = Color(0xFF0088FF);
+  /// Bleu des aplats, sombre : l'accent du sombre (#0091FF), inchangé.
+  static const colorAccentFillDark = Color(0xFF0091FF);
   /// Illustrations : carte du fond (clair).
   static const colorIllustrationLightBack = Color(0xFFEDF1F6);
   /// Illustrations : bordure de la carte du fond (clair).
@@ -292,10 +296,10 @@ abstract final class TokensMobile {
   static const colorIllustrationDarkFrontBorder = Color(0xFF34404F);
   /// Illustrations : lignes et barres grises du contenu des cartes (sombre).
   static const colorIllustrationDarkSkeleton = Color(0xFF6F7D90);
-  /// Titre de page, début du dégradé (clair) : bleu profond, à gauche.
-  static const colorPageTitleLightFrom = Color(0xFF00479E);
-  /// Titre de page, fin du dégradé (clair) : bleu vif, à droite (3,2:1 sur le haut du fond sable, assez pour un grand titre).
-  static const colorPageTitleLightTo = Color(0xFF0F7FE6);
+  /// Titre de page, début du dégradé (clair) : le bleu d'accent (uni en clair : début et fin identiques). Avant #00479E.
+  static const colorPageTitleLightFrom = Color(0xFF0088FF);
+  /// Titre de page, fin du dégradé (clair) : le bleu d'accent. Avant #0F7FE6.
+  static const colorPageTitleLightTo = Color(0xFF0088FF);
   /// Titre de page, début du dégradé (sombre) : l'accent, à gauche.
   static const colorPageTitleDarkFrom = Color(0xFF0091FF);
   /// Titre de page, fin du dégradé (sombre) : bleu ciel, à droite.
@@ -312,12 +316,12 @@ abstract final class TokensMobile {
   static const colorHeroFillLight = Color(0xFFD9EAFD);
   /// Carte d'accueil teintée, sombre : bleu nuit.
   static const colorHeroFillDark = Color(0xFF021627);
-  /// Pastille d'icône de la carte d'accueil (HeroCard), clair : bleu vif, plus lumineux que l'accent de texte (#0064DC, choisi pour le contraste) ; décoratif, l'icône blanche reste lisible.
-  static const colorHeroBadgeLight = Color(0xFF007AFF);
+  /// Pastille d'icône de la carte d'accueil (HeroCard), clair : le bleu des aplats (accentFill) ; décoratif, l'icône blanche reste lisible. Avant #007AFF.
+  static const colorHeroBadgeLight = Color(0xFF0088FF);
   /// Pastille d'icône de la carte d'accueil, sombre : l'accent.
   static const colorHeroBadgeDark = Color(0xFF0091FF);
-  /// Bandeau d'instruction sur une carte (direction de navigation), clair : accent à ~94 %, texte onAccent.
-  static const colorBannerLight = Color(0xF00064DC);
+  /// Bandeau d'instruction sur une carte (direction de navigation), clair : l'accent à ~94 %, texte onAccent.
+  static const colorBannerLight = Color(0xF00088FF);
   /// Bandeau d'instruction, sombre : accent à ~90 %, texte onAccent.
   static const colorBannerDark = Color(0xE60091FF);
   /// Tracé / progression d'un itinéraire, clair.

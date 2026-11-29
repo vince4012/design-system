@@ -1,22 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- GÉNÉRÉ par android/tool/generate_tokens.dart depuis tokens/tokens.json et tokens/tokens.mobile.json — ne pas modifier à la main. -->
 <resources>
-    <!-- Bleu vif, thème clair mobile (boutons, liens, sélection) : plus vif que le socle (#006AC7). 4,6:1 sur le haut du fond, 5,5:1 sur blanc, texte blanc dessus 5,5:1. -->
-    <color name="ds_color_accent">#FF0064DC</color>
-    <!-- Fond d'appli mobile, bas du dégradé (clair) : gris à peine bleuté (27/11 : moins froid que #E9EDF3 / #F4F6F9, à la demande du propriétaire) (avant : sable #FAF8F4). -->
-    <color name="ds_color_background_bottom">#FFEAECEF</color>
-    <!-- Fond d'appli mobile, haut du dégradé (clair) : presque blanc, à peine bleuté (27/11 : éclairci depuis #F5F6F8) ; en clair le dégradé est plus clair en haut (titre mieux détaché, bas plus soutenu sous le panneau), demande du propriétaire 27/11/2026 (thème « Glacier sur fond net », DiRecLy #52 ; avant : sable #EAE6DF). En sombre, le dégradé mobile reste plus foncé en haut. -->
-    <color name="ds_color_background_top">#FFF9FAFB</color>
-    <!-- Bandeau d'instruction sur une carte (direction de navigation), clair : accent à ~94 %, texte onAccent. -->
-    <color name="ds_color_banner">#F00064DC</color>
+    <!-- Bleu d'accent, thème clair mobile : le même bleu vif pour les icônes, les liens, les boutons texte et les aplats (homogène, demande du propriétaire, comme iOS). 3,5:1 sur blanc et 3,2:1 sur le fond : assez pour une icône ou un contrôle (3:1), sous les 4,5:1 du petit texte, compromis accepté par le propriétaire. DiRecLy #52, reprise du 28/11/2026 (2), inspiration Réglages d'iOS, maquette I2 ; avant #0064DC (0.11.0), #0070E0 (essai 0.12.0). -->
+    <color name="ds_color_accent">#FF0088FF</color>
+    <!-- Bleu des aplats, thème clair mobile (bouton plein, bouton rond d'accent, segment et choix sélectionnés, coche, interrupteur, curseur) : le même que l'accent (#0088FF) ; jeton gardé à part pour pouvoir les distinguer. Texte blanc dessus 3,5:1. DiRecLy #52, reprise du 28/11/2026 (2), inspiration Réglages d'iOS, maquette I2. -->
+    <color name="ds_color_accent_fill">#FF0088FF</color>
+    <!-- Fond d'appli mobile, bas (clair) : le même gris que le haut, sans dégradé. -->
+    <color name="ds_color_background_bottom">#FFF2F2F7</color>
+    <!-- Fond d'appli mobile, haut (clair) : gris très clair neutre, celui des Réglages d'iOS ; les cartes blanc pur s'en détachent par leur seul remplissage. DiRecLy #52, reprise du 28/11/2026 (2), inspiration Réglages d'iOS, maquette I2 ; avant #F9FAFB (0.11.0), blanc pur (essai 0.12.0, cartes et fond se confondaient). -->
+    <color name="ds_color_background_top">#FFF2F2F7</color>
+    <!-- Bandeau d'instruction sur une carte (direction de navigation), clair : l'accent à ~94 %, texte onAccent. -->
+    <color name="ds_color_banner">#F00088FF</color>
     <!-- Bordure et reflet du verre, clair : blanc. -->
     <color name="ds_color_glass_highlight">#FFFFFFFF</color>
-    <!-- Ombre et filets du verre, clair mobile : bleu marine, employé translucide (bord des cartes 16 %, ombre du panneau du bas de l'appli, séparateurs 10 %, pistes 14 % ; plus d'ombre portée sous les cartes). Donne des ombres bleutées plutôt que grises. -->
-    <color name="ds_color_glass_shadow">#FF1C3A6E</color>
+    <!-- Ombre et filets, clair mobile : gris neutre (l'encre des séparateurs d'iOS), employé translucide : séparateurs 10 %, contours des champs 14 %, ombre du panneau du bas, bord des panneaux de premier plan 8 %. Les cartes n'ont plus de bord. Reprise du 28/11 (2) ; avant bleu marine #1C3A6E (0.11.0), bleu #005AC8 (essai 0.12.0). -->
+    <color name="ds_color_glass_shadow">#FF3C3C43</color>
     <!-- Couleur de base du verre, clair : blanc. -->
     <color name="ds_color_glass_tint">#FFFFFFFF</color>
-    <!-- Pastille d'icône de la carte d'accueil (HeroCard), clair : bleu vif, plus lumineux que l'accent de texte (#0064DC, choisi pour le contraste) ; décoratif, l'icône blanche reste lisible. -->
-    <color name="ds_color_hero_badge">#FF007AFF</color>
+    <!-- Pastille d'icône de la carte d'accueil (HeroCard), clair : le bleu des aplats (accentFill) ; décoratif, l'icône blanche reste lisible. Avant #007AFF. -->
+    <color name="ds_color_hero_badge">#FF0088FF</color>
     <!-- Carte d'accueil teintée (HeroCard), clair : bleu très pâle, comme la carte d'état de Saracroche. -->
     <color name="ds_color_hero_fill">#FFD9EAFD</color>
     <!-- Illustrations : carte du fond (clair). -->
@@ -33,20 +35,20 @@
     <color name="ds_color_illustration_mid_border">#FFD5DDE7</color>
     <!-- Illustrations : lignes et barres grises du contenu des cartes (clair). -->
     <color name="ds_color_illustration_skeleton">#FFA3ACB8</color>
-    <!-- Texte courant et titres, clair mobile : bleu-nuit, le pendant du fond ardoise du sombre (13,9:1 sur le fond). -->
-    <color name="ds_color_ink">#FF18202C</color>
-    <!-- Texte secondaire, clair mobile : gris-bleu (5,7:1 sur le fond, 6,4:1 sur une carte). -->
-    <color name="ds_color_ink_muted">#FF525D6E</color>
+    <!-- Texte courant et titres, clair mobile : noir (21,0:1 sur blanc), comme iOS. DiRecLy #52, reprise du 28/11/2026 (2), inspiration Réglages d'iOS, maquette I2 ; avant #18202C. -->
+    <color name="ds_color_ink">#FF000000</color>
+    <!-- Texte secondaire, clair mobile : gris neutre (5,2:1 sur blanc, 4,7:1 sur le fond). Avant #525D6E. -->
+    <color name="ds_color_ink_muted">#FF6C6C70</color>
     <!-- Texte et icônes sur l'accent, thème clair (5,5:1). -->
     <color name="ds_color_on_accent">#FFFFFFFF</color>
     <!-- Bordure des éléments flottants, clair : liseré discret de la couleur du texte (bleu-nuit) à ~16 %, légèrement plus foncé que le fond. Une bordure blanche formait un anneau épais sur un fond clair. -->
     <color name="ds_color_overlay_border">#2918202C</color>
     <!-- Fond des éléments flottants sur une carte ou un contenu plein écran, clair (blanc bleuté à ~90 % : pas de flou fiable avant Android 12, la lisibilité vient de l'opacité). -->
     <color name="ds_color_overlay_fill">#E6F8FAFC</color>
-    <!-- Titre de page, début du dégradé (clair) : bleu profond, à gauche. -->
-    <color name="ds_color_page_title_from">#FF00479E</color>
-    <!-- Titre de page, fin du dégradé (clair) : bleu vif, à droite (3,2:1 sur le haut du fond sable, assez pour un grand titre). -->
-    <color name="ds_color_page_title_to">#FF0F7FE6</color>
+    <!-- Titre de page, début du dégradé (clair) : le bleu d'accent (uni en clair : début et fin identiques). Avant #00479E. -->
+    <color name="ds_color_page_title_from">#FF0088FF</color>
+    <!-- Titre de page, fin du dégradé (clair) : le bleu d'accent. Avant #0F7FE6. -->
+    <color name="ds_color_page_title_to">#FF0088FF</color>
     <!-- Contour du tracé et de sa barre de progression, clair : gris moyen translucide (blanc invisible sur carte claire). -->
     <color name="ds_color_route_casing">#B3707070</color>
     <!-- Tracé / progression d'un itinéraire, clair. -->
@@ -77,8 +79,8 @@
     <color name="ds_color_status_warning_ink">#FF4A3600</color>
     <!-- Attention, fond teinté d'un message, clair : jaune pâle. Texte 13,6:1, encre d'attention 10,4:1. -->
     <color name="ds_color_status_warning_tint">#FFFFF3C2</color>
-    <!-- Surfaces opaques (menus, sélecteurs), clair mobile : blanc bleuté. -->
-    <color name="ds_color_surface">#FFF8FAFC</color>
+    <!-- Surfaces opaques (menus, sélecteurs), clair mobile : blanc pur, comme les cartes. Avant #F8FAFC. -->
+    <color name="ds_color_surface">#FFFFFFFF</color>
     <!-- Fond des bulles d'aide (clair), texte blanc. -->
     <color name="ds_color_tooltip">#EE23262B</color>
 </resources>

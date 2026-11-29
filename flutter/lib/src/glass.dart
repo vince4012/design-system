@@ -71,11 +71,12 @@ class Glass extends StatelessWidget {
         color: coolLight && !strong && tint == null
             ? Color.alphaBlend(color.withValues(alpha: alpha), metrics.backgroundLight.first)
             : color.withValues(alpha: alpha),
-        // Clair mobile : un seul trait bleu marine, sans le liseré blanc du verre (blanc sur blanc, il ressortait en trait clair
-        // sur les côtés, à côté du fond grisé des lignes dépliées).
+        // Clair mobile : la carte blanche n'a pas de bord, elle se détache du fond gris par son seul remplissage (comme les
+        // Réglages d'iOS) ; un panneau de premier plan garde un trait gris très fin. Pas de liseré blanc du verre (blanc sur
+        // blanc, il ressortait en trait clair sur les côtés).
         border: Border.all(
           color: coolLight && tint == null
-              ? shade.withValues(alpha: 0.16)
+              ? (strong ? shade.withValues(alpha: 0.08) : Colors.transparent)
               : highlight.withValues(alpha: dark ? Tokens.opacityGlassBorderDark : metrics.glassBorderLight),
         ),
       ),

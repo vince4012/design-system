@@ -299,12 +299,12 @@ class AppChip extends StatelessWidget {
     final ink = selected ? scheme.onPrimary : scheme.onSurface;
     // Non choisie : même remplissage et même bordure qu'un champ de saisie.
     final fill = selected
-        ? scheme.primary
+        ? metrics.accentFill(theme.brightness)
         : (dark
               ? Tokens.colorGlassTintDark.withValues(alpha: 0.08)
               : Colors.white.withValues(alpha: metrics.isMobile ? 0.8 : 0.65));
     final border = selected
-        ? scheme.primary
+        ? metrics.accentFill(theme.brightness)
         : (dark
               ? Tokens.colorGlassHighlightDark.withValues(alpha: 0.16)
               : metrics.glassShadowLight.withValues(alpha: metrics.isMobile ? 0.14 : 0.08));
@@ -601,7 +601,11 @@ class RoundButton extends StatelessWidget {
         scheme.primary,
         dark ? TokensMobile.colorOverlayBorderDark : TokensMobile.colorOverlayBorderLight,
       ),
-      RoundButtonStyle.accent => (scheme.primary, scheme.onPrimary, Colors.transparent),
+      RoundButtonStyle.accent => (
+        DesignMetrics.of(context).accentFill(Theme.of(context).brightness),
+        scheme.onPrimary,
+        Colors.transparent,
+      ),
       RoundButtonStyle.danger => (scheme.error, scheme.onError, Colors.transparent),
     };
     final inactive = onPressed == null || loading;
@@ -656,15 +660,17 @@ class SelectionMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final size = DesignMetrics.of(context).selectionMark;
+    final metrics = DesignMetrics.of(context);
+    final size = metrics.selectionMark;
+    final fill = metrics.accentFill(Theme.of(context).brightness);
     return AnimatedContainer(
       duration: const Duration(milliseconds: 120),
       width: size,
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: selected ? scheme.primary : Colors.transparent,
-        border: Border.all(color: selected ? scheme.primary : scheme.outline, width: 1.5),
+        color: selected ? fill : Colors.transparent,
+        border: Border.all(color: selected ? fill : scheme.outline, width: 1.5),
       ),
       child: selected ? Icon(Symbols.check, size: size * 0.72, weight: 700, color: scheme.onPrimary) : null,
     );
@@ -825,10 +831,10 @@ class GlassDisclosure extends StatelessWidget {
             child: !expanded
                 ? const SizedBox(width: double.infinity)
                 : ColoredBox(
-                    color: insetChildren
-                        ? (theme.brightness == Brightness.dark
-                              ? Colors.black.withValues(alpha: 0.24)
-                              : DesignMetrics.of(context).glassShadowLight.withValues(alpha: 0.045))
+                    // Sombre : lignes dépliées en retrait sur un voile plus foncé ; clair : sur le blanc de la carte, séparées
+                    // par les filets (un gris pâle se confondait avec le fond gris, DiRecLy #52).
+                    color: insetChildren && theme.brightness == Brightness.dark
+                        ? Colors.black.withValues(alpha: 0.24)
                         : Colors.transparent,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1053,10 +1059,8 @@ class FloatingTabBar extends StatelessWidget {
                     child: DecoratedBox(
                       decoration: ShapeDecoration(
                         shape: const StadiumBorder(),
-                        // Clair : pastille teintée d'accent ; sombre : voile clair.
-                        color: dark
-                            ? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.08)
-                            : Theme.of(context).colorScheme.primary.withValues(alpha: 0.13),
+                        // Pastille grise (voile de la couleur du texte) : l'onglet choisi se lit à son icône en accent.
+                        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: dark ? 0.08 : 0.06),
                       ),
                     ),
                   ),

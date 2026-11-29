@@ -3,6 +3,8 @@
 <resources>
     <!-- Bleu électrique, thème sombre (bleu vif de Saracroche). 5,2:1 sur le fond ardoise. -->
     <color name="ds_color_accent">#FF0091FF</color>
+    <!-- Bleu des aplats, sombre : l'accent du sombre (#0091FF), inchangé. -->
+    <color name="ds_color_accent_fill">#FF0091FF</color>
     <!-- Fond d'appli mobile, bas du dégradé (sombre) : ardoise bleutée (0.7.0 : #1D232D assombri, la partie claire du dégradé était trop présente). -->
     <color name="ds_color_background_bottom">#FF171C24</color>
     <!-- Fond d'appli mobile, haut du dégradé (sombre) : ardoise très foncée. -->

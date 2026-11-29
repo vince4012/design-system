@@ -1,3 +1,21 @@
+## 0.12.0
+
+Thème clair de la famille **mobile** repris façon **Réglages d'iOS**, demandé par DiRecLy (#52, 28/11/2026) : le clair de 0.11.0 restait terne
+(fond gris dégradé, bleu sombre, cartes à bord marine). Changement visuel en clair sur mobile seulement : le sombre et la famille desktop ne
+changent pas.
+
+- Fond **gris très clair neutre** `#F2F2F7`, sans dégradé ; cartes **blanc pur sans bord ni ombre** : elles se détachent par leur seul
+  remplissage. Les panneaux de premier plan (feuilles, dialogues) gardent un trait gris très fin.
+- Texte **noir** (`#000000`), secondaire gris neutre `#6C6C70` ; surfaces opaques (menus) blanches.
+- **Un seul bleu**, `#0088FF`, pour toutes les icônes et tous les contrôles (liens, boutons texte, boutons pleins, segments, coches,
+  interrupteurs, curseurs) et le titre de page (uni). Contraste : 3,5:1 sur blanc, assez pour une icône ou un contrôle, sous les 4,5:1 du
+  petit texte (choix du propriétaire, comme iOS). Nouveau jeton **`color.accentFill`** (aplats), aujourd'hui égal à l'accent en clair.
+- Filets, contours des champs, ombre du panneau du bas : gris neutre (`#3C3C43` translucide) au lieu du bleu marine.
+- `AppExpandableCard(insetChildren:)` : en clair, les lignes dépliées restent sur le blanc de la carte (le voile gris se confondait avec
+  le fond), séparées par les filets en retrait. Pastille de l'onglet choisi grise dans les deux thèmes.
+- `DesignMetrics.accentFillLight` et `DesignMetrics.accentFill(brightness)`.
+- `android/res` régénéré (84 ressources).
+
 ## 0.11.0
 
 Thème clair de la famille **mobile** refait (« Glacier sur fond net »), demandé par DiRecLy (#52) d'après les maquettes du 27/11/2026. Changement

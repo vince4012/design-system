@@ -69,7 +69,7 @@ never reused. The dated facts and measures are in the [journal](journal.md); the
   in light, the yellow triangle has a brown outline (yellow on pale yellow is under 3:1). The light info tint is `#E3EFFD`, not the hero card's
   `#D9EAFD`, so that the accent button keeps 4.5:1 (4.6:1 instead of 4.4:1). Durations grow with the kind (4, 8, 10 s): an error is read
   to the end. No « success » kind for now (no message needs it).
-- **D-37 A light theme of its own for the mobile family: « Glacier sur fond net ».** Owner, 2026-11-27 (0.11.0), for DiRecLy #52, after
+- **D-37 A light theme of its own for the mobile family: « Glacier sur fond net ».** *Background, ink and accent replaced by D-38 (2026-11-28).* Owner, 2026-11-27 (0.11.0), for DiRecLy #52, after
   mock-ups of three directions (A Glacier: cool background with a blue glow and glass cards with a bluish shadow; B Aurore: soft colour blots behind
   the glass, gradient buttons; C Net: opaque white cards on a pale blue-grey background). Chosen: **the background of C with everything else of A**.
   The sand background was dull and the 52 % cards barely stood out. Follows: a barely blue grey background, navy ink, brighter accent `#0064DC`,
@@ -77,6 +77,21 @@ never reused. The dated facts and measures are in the [journal](journal.md); the
   (a bluish shadow was tried first, long then short; owner's review on the Pixel: the first background was too cold, the long shadows of two cards overlapped
   into a dark band, the left and right edges melted into the background; even short, the shadows drew odd zones, so they were removed), navy lines instead of black, accent-tinted tab pill and chips. Mobile only: the desktop light theme (Quittances) and both
   dark themes are unchanged. The light values of a family are carried by `DesignMetrics`. Set aside: the colour blots (B) and the blue glow (A). The light gradient is lighter at the top (owner, same day), like the desktop: D-15 / D-17 now hold for the dark mobile theme only.
+- **D-38 The mobile light theme becomes « Blanc et bleu vif »: white background, two blues.** *Replaced by D-39 the same day (tried on the Pixel, still flat).* Owner, 2026-11-28 (0.12.0), for DiRecLy #52, after
+  mock-ups inspired by the Saracroche app (E Ciel: blue cards; F Blanc et ciel pâle; G Aube claire; H: F with a blue bottom panel). Replaces the
+  background, ink and accent of D-37 (the white cards with an edge and no shadow are kept). *Why*: 0.11.0 still looked dull: the grey background
+  and the dark blue. Chosen: F with **white** cards (the blue cards were « partout ») and a **white** bottom panel (a tinted panel was tried twice, it
+  does not work). Values: background `#FFFFFF`, ink `#0E1420`, text accent `#0070E0` (4,8:1 on white), new **fill accent `#0088FF`** for filled
+  controls, lines and edges `#005AC8` translucent. *Trade-off*: white text on `#0088FF` is 3,5:1, under the 4,5:1 of body text; the owner wants this
+  blue (« plus moderne »), as iOS does; text in blue on white uses `#0070E0`. Desktop and dark themes unchanged.
+- **D-39 The mobile light theme follows the iOS Settings: light grey background, white cards without edge, one blue.** Owner, 2026-11-28 (0.12.0),
+  for DiRecLy #52, after trying D-38 on the Pixel (white cards on a white background: flat) and mock-ups inspired by the iOS Settings screen
+  (I grey, J bluish, K black title; then I2, I3, I4 for the rows of an expanded card). Chosen: I2. Background `#F2F2F7`, white cards **without
+  edge nor shadow** (they stand out by their fill), ink `#000000` / `#6C6C70`, lines `#3C3C43` translucent (inset from the icon, as the rule of lists asks),
+  **one blue `#0088FF` for every icon and control** (owner: « homogénéise »), the rows of an expanded card on the card's white (a grey or blue
+  veil was tried: the grey merged into the background, the blue « ne fonctionne pas »), grey tab pill. *Trade-off*: `#0088FF` is 3,5:1 on white,
+  enough for icons and controls (3:1), under the 4,5:1 of small text in blue (links, text buttons): accepted by the owner, as on iOS.
+  `color.accentFill` stays a token of its own (same value today). Desktop and dark themes unchanged.
 
 ## Icons
 

@@ -45,6 +45,7 @@ class DesignMetrics extends ThemeExtension<DesignMetrics> {
     required this.backgroundLight,
     required this.backgroundDark,
     required this.accentLight,
+    required this.accentFillLight,
     required this.inkLight,
     required this.inkMutedLight,
     required this.surfaceLight,
@@ -108,9 +109,17 @@ class DesignMetrics extends ThemeExtension<DesignMetrics> {
   final List<Color> backgroundLight;
   final List<Color> backgroundDark;
 
-  /// Thème clair, propre à la famille (le mobile a son clair « Glacier sur fond net », DiRecLy #52) : accent, textes,
+  /// Thème clair, propre à la famille (le mobile a son clair « Blanc et bleu vif », DiRecLy #52) : accent, textes,
   /// surfaces opaques, opacités du verre (remplissage, premier plan, bord) et couleur de ses ombres et filets.
   final Color accentLight;
+
+  /// Bleu des aplats en clair (bouton plein, bouton rond d'accent, segment et choix sélectionnés, coche, interrupteur,
+  /// curseur) : le mobile le veut plus lumineux que l'accent de texte [accentLight] ; le desktop garde le même.
+  final Color accentFillLight;
+
+  /// Bleu des aplats pour [brightness] : [accentFillLight] en clair, l'accent en sombre.
+  Color accentFill(Brightness brightness) =>
+      brightness == Brightness.dark ? Tokens.colorAccentDark : accentFillLight;
   final Color inkLight;
   final Color inkMutedLight;
   final Color surfaceLight;
@@ -153,6 +162,7 @@ class DesignMetrics extends ThemeExtension<DesignMetrics> {
     backgroundLight: [Tokens.colorBackgroundLightTop, Tokens.colorBackgroundLightBottom],
     backgroundDark: [Tokens.colorBackgroundDarkTop, Tokens.colorBackgroundDarkBottom],
     accentLight: Tokens.colorAccentLight,
+    accentFillLight: Tokens.colorAccentLight,
     inkLight: Tokens.colorInkLight,
     inkMutedLight: Tokens.colorInkMutedLight,
     surfaceLight: Tokens.colorSurfaceLight,
@@ -193,6 +203,7 @@ class DesignMetrics extends ThemeExtension<DesignMetrics> {
     backgroundLight: [TokensMobile.colorBackgroundLightTop, TokensMobile.colorBackgroundLightBottom],
     backgroundDark: [TokensMobile.colorBackgroundDarkTop, TokensMobile.colorBackgroundDarkBottom],
     accentLight: TokensMobile.colorAccentLight,
+    accentFillLight: TokensMobile.colorAccentFillLight,
     inkLight: TokensMobile.colorInkLight,
     inkMutedLight: TokensMobile.colorInkMutedLight,
     surfaceLight: TokensMobile.colorSurfaceLight,
